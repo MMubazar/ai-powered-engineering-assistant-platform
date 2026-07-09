@@ -1,0 +1,23 @@
+{
+  "name": "devpilot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevPilot AI — your personal AI engineering manager. Monorepo: Next.js 15 web + NestJS API.",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @devpilot/web",
+    "dev:api": "npm run start:dev --workspace @devpilot/api",
+    "build": "npm run build --workspace @devpilot/web && npm run build --workspace @devpilot/api",
+    "build:web": "npm run build --workspace @devpilot/web",
+    "build:api": "npm run build --workspace @devpilot/api",
+    "typecheck": "npm run typecheck --workspace @devpilot/web && npm run typecheck --workspace @devpilot/api",
+    "test": "npm run test --workspace @devpilot/api && npm run test --workspace @devpilot/web",
+    "lint": "npm run lint --workspace @devpilot/web",
+    "infra:up": "docker compose up -d mongo redis",
+    "infra:down": "docker compose down",
+    "stack:up": "docker compose up --build -d"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
